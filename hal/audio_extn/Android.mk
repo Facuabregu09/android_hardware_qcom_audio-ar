@@ -48,6 +48,7 @@ include $(BUILD_SHARED_LIBRARY)
 #-------------------------------------------
 #            Build FM LIB
 #-------------------------------------------
+ifeq (skip_this_module,true)
 include $(CLEAR_VARS)
 
 ifeq ($(SOONG_CONFIG_android_hardware_audio_run_64bit), true)
@@ -75,7 +76,6 @@ LOCAL_SHARED_LIBRARIES := \
     libar-pal
 
 LOCAL_C_INCLUDES := \
-    $(call project-path-for,qcom-audio)/pal \
     $(call project-path-for,qcom-audio)/primary-hal/hal \
     $(call project-path-for,qcom-audio)/primary-hal/hal/audio_extn \
     external/expat/lib \
@@ -83,8 +83,8 @@ LOCAL_C_INCLUDES := \
     $(call include-path-for, audio-route) \
 
 LOCAL_HEADER_LIBRARIES += libhardware_headers
-LOCAL_HEADER_LIBRARIES += libsystem_headers
 include $(BUILD_SHARED_LIBRARY)
+endif
 
 #-------------------------------------------
 #            Build BATTERY_LISTENER
